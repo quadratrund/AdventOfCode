@@ -1,22 +1,14 @@
 const line = require('../misc/load-input')().trim();
 const waypointPattern = 'roygbv';
-const waypointPositions = Object.fromEntries(waypointPattern.split('').map((color, index) => [color, index]));
-const programPositions = line.split('').map(color => waypointPositions[color]);
+const programPositions = line.split('').map(color => waypointPattern.indexOf(color));
 
-function runProgram() {
-  let position = 0;
-  let distance = 0;
-  for (const newPosition of programPositions) {
-    if (position >= newPosition) {
-      distance += waypointPattern.length;
-    }
-    distance += newPosition - position;
-    position = newPosition;
-  }
+function calcDistance() {
+  const loops = programPositions.filter((newPosition, index) => (programPositions[index - 1] ?? 0) >= newPosition).length;
+  const distance = loops * waypointPattern.length + programPositions.at(-1);
   console.log(distance);
 }
 
-runProgram();
+calcDistance();
 
-programPositions.sort((a, b) => (b || 6) - (a || 6));
-runProgram();
+programPositions.sort((a, b) => (b || waypointPattern.length) - (a || waypointPattern.length));
+calcDistance();
