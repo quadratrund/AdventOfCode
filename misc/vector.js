@@ -32,6 +32,14 @@ class Vector {
   toString() {
     return this.x + '|' +  this.y;
   }
+
+  turnLeft() {
+    return new Vector(this.y, -this.x);
+  }
+
+  turnRight() {
+    return new Vector(-this.y, this.x);
+  }
 }
 
 module.exports = Vector;
