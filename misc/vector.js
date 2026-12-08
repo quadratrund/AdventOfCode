@@ -3,6 +3,7 @@ class Vector {
   static east  = new Vector( 1,  0);
   static south = new Vector( 0,  1);
   static west  = new Vector(-1,  0);
+  static zero  = new Vector( 0,  0);
 
   constructor(x, y) {
     this.x = x;
